@@ -1,0 +1,43 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: user-service-vpa
+  namespace: ecommerce
+spec:
+  targetRef:
+    apiVersion: "apps/v1"
+    kind: Deployment
+    name: user-service
+  updatePolicy:
+    updateMode: "Auto"
+  resourcePolicy:
+    containerPolicies:
+    - containerName: user-service
+      maxAllowed:
+        cpu: 500m
+        memory: 512Mi
+      minAllowed:
+        cpu: 50m
+        memory: 64Mi
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: product-service-vpa
+  namespace: ecommerce
+spec:
+  targetRef:
+    apiVersion: "apps/v1"
+    kind: Deployment
+    name: product-service
+  updatePolicy:
+    updateMode: "Auto"
+  resourcePolicy:
+    containerPolicies:
+    - containerName: product-service
+      maxAllowed:
+        cpu: 1000m
+        memory: 1Gi
+      minAllowed:
+        cpu: 50m
+        memory: 64Mi
